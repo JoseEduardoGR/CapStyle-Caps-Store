@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapStyle - Mi Cuenta</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="assets/isotipo light.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Cargando tu cuenta...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/logo.png" alt="CapStyle Logo" width="120" height="50">
+                    <span class="logo-text">CapStyle</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="#dashboard" class="nav-link active">Mi Cuenta</a></li>
+                    <li class="nav-item"><a href="#pedidos" class="nav-link">Mis Pedidos</a></li>
+                    <li class="nav-item"><a href="#favoritos" class="nav-link">Favoritos</a></li>
+                    <li class="nav-item"><a href="#direcciones" class="nav-link">Direcciones</a></li>
+                    <li class="nav-item"><a href="index.html" class="nav-link">Tienda</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="/placeholder.svg?height=40&width=40" alt="Usuario" class="profile-img">
+                        <span class="user-name">Juan Pérez</span>
+                        <div class="dropdown-menu">
+                            <a href="#perfil"><i class="fas fa-user"></i> Mi Perfil</a>
+                            <a href="#configuracion"><i class="fas fa-cog"></i> Configuración</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close">&times;</button>
+    </div>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section" data-aos="fade-up">
+            <div class="container">
+                <div class="welcome-content">
+                    <div class="welcome-text">
+                        <h1>¡Hola, <span class="user-highlight">Juan</span>!</h1>
+                        <p class="welcome-subtitle">Bienvenido a tu cuenta de CapStyle</p>
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="showSection('pedidos')">
+                                <i class="fas fa-box"></i>
+                                Mis Pedidos
+                            </button>
+                            <button class="quick-btn" onclick="showSection('favoritos')">
+                                <i class="fas fa-heart"></i>
+                                Favoritos
+                            </button>
+                            <button class="quick-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-shopping-bag"></i>
+                                Seguir Comprando
+                            </button>
+                        </div>
+                    </div>
+                    <div class="welcome-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="totalOrders">12</span>
+                                <span class="stat-label">Pedidos realizados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard-cards" data-aos="fade-up" data-aos-delay="100">
+            <div class="container">
+                <div class="cards-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Pedidos Recientes</h3>
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <span class="order-number">#ORD-001</span>
+                                    <span class="order-date">15 Jun 2025</span>
+                                </div>
+                                <div class="order-status status-delivered">Entregado</div>
+                                <div class="order-total">$1,299.00</div>
+                            </div>
+                            <div class="order-item">
+                                <div class="order-info">
+                                    <span class="order-number">#ORD-002</span>
+                                    <span class="order-date">10 Jun 2025</span>
+                                </div>
+                                <div class="order-status status-shipped">En camino</div>
+                                <div class="order-total">$899.00</div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-secondary" onclick="showSection('pedidos')">Ver todos</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Productos Favoritos</h3>
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="favorite-item">
+                                <img src="/placeholder.svg?height=50&width=50" alt="Gorra" class="favorite-img">
+                                <div class="favorite-info">
+                                    <span class="favorite-name">New Era Yankees</span>
+                                    <span class="favorite-price">$899.00</span>
+                                </div>
+                            </div>
+                            <div class="favorite-item">
+                                <img src="/placeholder.svg?height=50&width=50" alt="Gorra" class="favorite-img">
+                                <div class="favorite-info">
+                                    <span class="favorite-name">Nike Dri-FIT</span>
+                                    <span class="favorite-price">$699.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-secondary" onclick="showSection('favoritos')">Ver todos</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Mi Perfil</h3>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="profile-info">
+                                <div class="profile-item">
+                                    <span class="profile-label">Email:</span>
+                                    <span class="profile-value">juan@email.com</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Teléfono:</span>
+                                    <span class="profile-value">+52 55 1234 5678</span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Miembro desde:</span>
+                                    <span class="profile-value">Enero 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-secondary" onclick="showSection('perfil')">Editar perfil</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section class="orders-section" id="ordersSection" style="display: none;" data-aos="fade-up" data-aos-delay="200">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Mis Pedidos</h2>
+                    <div class="section-controls">
+                        <select id="orderFilter">
+                            <option value="all">Todos los pedidos</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="shipped">Enviados</option>
+                            <option value="delivered">Entregados</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="orders-container">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-number">#ORD-001</div>
+                            <div class="order-date">15 de Junio, 2025</div>
+                            <div class="order-status status-delivered">Entregado</div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item-detail">
+                                <img src="/placeholder.svg?height=60&width=60" alt="Producto" class="item-img">
+                                <div class="item-info">
+                                    <h4>New Era Yankees Snapback</h4>
+                                    <p>Color: Negro | Talla: Ajustable</p>
+                                    <span class="item-price">$899.00</span>
+                                </div>
+                                <div class="item-quantity">Qty: 1</div>
+                            </div>
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-total">Total: $1,299.00</div>
+                            <div class="order-actions">
+                                <button class="btn-secondary">Ver detalles</button>
+                                <button class="btn-primary">Comprar de nuevo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section class="favorites-section" id="favoritesSection" style="display: none;" data-aos="fade-up" data-aos-delay="300">
+            <div class="container">
+                <h2 class="section-title">Mis Favoritos</h2>
+                <div class="favorites-grid">
+                    <div class="product-card favorite-card">
+                        <div class="product-image">
+                            <img src="/placeholder.svg?height=200&width=200" alt="Gorra">
+                            <div class="product-actions">
+                                <button class="action-btn favorite-btn active">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button class="action-btn">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3>New Era Yankees</h3>
+                            <p class="product-brand">New Era</p>
+                            <div class="product-price">
+                                <span class="current-price">$899.00</span>
+                            </div>
+                            <button class="add-to-cart-btn">Agregar al Carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CapStyle</h3>
+                    <p>Tu tienda de gorras premium desde 2020. Encuentra el estilo perfecto para cada ocasión.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Snapback</a></li>
+                        <li><a href="#">Fitted</a></li>
+                        <li><a href="#">Trucker</a></li>
+                        <li><a href="#">Beanie</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Guía de Tallas</a></li>
+                        <li><a href="#">Envíos y Devoluciones</a></li>
+                        <li><a href="#">Preguntas Frecuentes</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 55 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@capstyle.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Ciudad de México, México</li>
+                        <li><i class="fas fa-clock"></i> Lun-Vie 9:00-18:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CapStyle. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/script_dashboard.js?v=2"></script>
+</body>
+</html>
